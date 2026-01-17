@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Vijju ❤️✨</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Lora&family=Playfair+Display&family=Poppins&display=swap" rel="stylesheet">
+<!-- CSS -->
+<style>
+/* ------------------- Global ------------------- */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+body, html { height:100%; overflow-x:hidden; background:#ffccd5; }
+a { text-decoration:none; color:inherit; }
+button { cursor:pointer; border:none; outline:none; }
+
+/* ------------------- Password Screen ------------------- */
+#passwordScreen {
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  background:linear-gradient(135deg,#ff7eb3,#ff4f81);
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  color:white; font-family:'Playfair Display', serif; z-index:1000;
+}
+#passwordScreen input {
+  padding:15px 20px; border-radius:10px; border:none; margin-top:20px;
+  font-size:18px; text-align:center;
+}
+#passwordScreen button {
+  padding:12px 25px; margin-top:15px; border-radius:10px;
+  background:#fff; color:#ff4f81; font-weight:bold; font-size:16px;
+  transition:0.3s;
+}
+#passwordScreen button:hover { background:#ffd1e0; }
+
+/* ------------------- Main Page ------------------- */
+#mainPage { display:none; }
+
+/* ------------------- Navbar ------------------- */
+nav { position:fixed; top:0; width:100%; display:flex; justify-content:center; gap:20px;
+background: rgba(255,255,255,0.1); backdrop-filter: blur(15px); padding:15px 0; z-index:999; border-bottom:1px solid rgba(255,255,255,0.2);}
+nav a { color:white; font-weight:600; padding:8px 15px; border-radius:8px; transition:0.3s;}
+nav a:hover { background:rgba(255,255,255,0.2); }
+
+/* ------------------- Sections ------------------- */
+section {
+  min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center;
+  text-align:center; padding:50px 20px; color:white; position:relative;
+}
+section h1 { font-family:'Playfair Display', serif; font-size:3rem; margin-bottom:20px; }
+section p { font-size:1.2rem; max-width:700px; margin-bottom:20px; line-height:1.6; }
+
+/* ------------------- Hero Section ------------------- */
+#home {
+  background: linear-gradient(135deg,#ff4f81,#ff7eb3);
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+}
+#home .cta {
+  padding:15px 30px; border-radius:12px; background:white; color:#ff4f81;
+  font-size:18px; font-weight:bold; transition:0.3s;
+}
+#home .cta:hover { background:#ffd1e0; transform:scale(1.05); }
+
+/* ------------------- Memories ------------------- */
+#memories { background: linear-gradient(135deg,#ff9ccf,#ff6fa1); }
+.memories-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; width:100%; max-width:1000px; }
+.memories-grid img { width:100%; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,0.3); transition:0.3s; }
+.memories-grid img:hover { transform:scale(1.05); }
+
+/* ------------------- Tic Tac Toe Game ------------------- */
+#game { background: linear-gradient(135deg,#ff4f81,#ff9ccf); }
+#gameBoard { display:grid; grid-template-columns:repeat(3,100px); grid-gap:10px; margin-top:20px; }
+.cell { width:100px; height:100px; background:rgba(255,255,255,0.2); display:flex; justify-content:center; align-items:center;
+font-size:2.5rem; font-weight:bold; border-radius:15px; cursor:pointer; transition:0.3s; }
+.cell:hover { background:rgba(255,255,255,0.35); }
+
+/* ------------------- Surprise Section ------------------- */
+#surprise { background: linear-gradient(135deg,#ff6fa1,#ff9ccf); }
+#surprise button { padding:20px 40px; border-radius:15px; background:white; color:#ff4f81; font-size:20px; font-weight:bold; transition:0.3s; }
+#surprise button:hover { background:#ffd1e0; transform:scale(1.05); }
+#surpriseMessage { margin-top:20px; font-size:1.5rem; opacity:0; transition:0.5s; }
+
+/* ------------------- Countdown ------------------- */
+#countdown span { font-size:2rem; margin:0 10px; font-weight:bold; }
+
+/* ------------------- Photo Gallery ------------------- */
+#gallery { background: linear-gradient(135deg,#ff7eb3,#ff9ccf); }
+.gallery-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; max-width:1000px; width:100%; }
+.gallery-grid img { width:100%; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,0.3); transition:0.3s; }
+.gallery-grid img:hover { transform:scale(1.05); }
+
+/* ------------------- Love Letters ------------------- */
+#letters { background: linear-gradient(135deg,#ff4f81,#ff9ccf); max-width:800px; margin:0 auto; }
+.letter { background:rgba(255,255,255,0.15); padding:20px; border-radius:15px; margin-bottom:20px; font-size:1.2rem; line-height:1.5rem; }
+
+/* ------------------- Confetti / Fireworks ------------------- */
+#confettiCanvas { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:998; }
+
+/* ------------------- Floating Hearts ------------------- */
+.heart { position:absolute; font-size:20px; animation:floating 6s linear infinite; }
+@keyframes floating {
+  0% { transform:translateY(0) scale(1); opacity:1; }
+  100% { transform:translateY(-800px) scale(1.5); opacity:0; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Password Screen -->
+<div id="passwordScreen">
+  <h1>Enter Password to Explore My Heart 💖</h1>
+  <input type="password" id="passwordInput" placeholder="Type here...">
+  <button id="passwordBtn">Enter</button>
+  <p id="passwordError" style="color:#ffd1e0; margin-top:10px; opacity:0;">Incorrect Password! Try again 😘</p>
+</div>
+
+<!-- Main Page -->
+<div id="mainPage">
+
+<!-- Navbar -->
+<nav>
+  <a href="#home">Home</a>
+  <a href="#memories">Memories</a>
+  <a href="#game">❤️🤍❤️ Game</a>
+  <a href="#surprise">Surprise</a>
+  <a href="#reasons">Reasons I Love You</a>
+  <a href="#countdown">Countdown</a>
+  <a href="#letters">Love Letters</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#music">Music</a>
+  <a href="#confetti">Celebrate</a>
+</nav>
+
+<!-- Sections -->
+
+<!-- Home -->
+<section id="home">
+  <h1>Happy Birthday Vijju ❤️✨</h1>
+  <p>A special day for the most beautiful soul in my life</p>
+  <button class="cta">Let’s Celebrate 💖</button>
+</section>
+
+<!-- Memories -->
+<section id="memories">
+  <h1>Our Memories 📸</h1>
+  <div class="memories-grid">
+    <img src="https://via.placeholder.com/300x200?text=Memory+1" alt="Memory 1">
+    <img src="https://via.placeholder.com/300x200?text=Memory+2" alt="Memory 2">
+    <img src="https://via.placeholder.com/300x200?text=Memory+3" alt="Memory 3">
+  </div>
+</section>
+
+<!-- Game -->
+<section id="game">
+  <h1>❤️🤍❤️ Tic Tac Toe</h1>
+  <div id="gameBoard">
+    <div class="cell" data-index="0"></div>
+    <div class="cell" data-index="1"></div>
+    <div class="cell" data-index="2"></div>
+    <div class="cell" data-index="3"></div>
+    <div class="cell" data-index="4"></div>
+    <div class="cell" data-index="5"></div>
+    <div class="cell" data-index="6"></div>
+    <div class="cell" data-index="7"></div>
+    <div class="cell" data-index="8"></div>
+  </div>
+  <p id="gameStatus" style="margin-top:15px; font-size:1.2rem;"></p>
+</section>
+
+<!-- Surprise -->
+<section id="surprise">
+  <h1>Surprise 🎁</h1>
+  <button id="surpriseBtn">Click Me ❤️</button>
+  <p id="surpriseMessage">You unlocked my special wish! 💖 Happy Birthday Vijju! ✨</p>
+</section>
+
+<!-- Reasons I Love You -->
+<section id="reasons">
+  <h1>Reasons I Love You 💕</h1>
+  <div class="letter">1. Your smile lights up my world 🌟</div>
+  <div class="letter">2. Your laughter is my favorite melody 🎶</div>
+  <div class="letter">3. You make every moment magical ✨</div>
+</section>
+
+<!-- Countdown -->
+<section id="countdown">
+  <h1>Countdown to Your Birthday 🎂</h1>
+  <div>
+    <span id="days">00</span> Days
+    <span id="hours">00</span> Hours
+    <span id="minutes">00</span> Minutes
+    <span id="seconds">00</span> Seconds
+  </div>
+</section>
+
+<!-- Love Letters -->
+<section id="letters">
+  <h1>Love Letters 💌</h1>
+  <div class="letter">Dear Vijju, you are my everything...</div>
+  <div class="letter">Every moment with you is a treasure...</div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+  <h1>Photo Gallery 📸</h1>
+  <div class="gallery-grid">
+    <img src="https://via.placeholder.com/300x200?text=Photo+1" alt="Photo 1">
+    <img src="https://via.placeholder.com/300x200?text=Photo+2" alt="Photo 2">
+    <img src="https://via.placeholder.com/300x200?text=Photo+3" alt="Photo 3">
+  </div>
+</section>
+
+<!-- Music -->
+<section id="music">
+  <h1>Romantic Music 🎵</h1>
+  <audio controls>
+    <source src="your-music-file.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+</section>
+
+<!-- Confetti -->
+<section id="confetti">
+  <h1>Let's Celebrate 🎉</h1>
+  <canvas id="confettiCanvas"></canvas>
+</section>
+
+</div>
+
+<!-- JS -->
+<script>
+// ------------------- Password -------------------
+const password = "vijju123";
+const passwordScreen = document.getElementById("passwordScreen");
+const passwordInput = document.getElementById("passwordInput");
+const passwordBtn = document.getElementById("passwordBtn");
+const passwordError = document.getElementById("passwordError");
+const mainPage = document.getElementById("mainPage");
+
+passwordBtn.addEventListener("click",()=>{
+  if(passwordInput.value === password){
+    passwordScreen.style.display="none";
+    mainPage.style.display="block";
+  } else{
+    passwordError.style.opacity=1;
+  }
+});
+
+// ------------------- Tic Tac Toe -------------------
+let board = Array(9).fill("");
+let currentPlayer = "X";
+const cells = document.querySelectorAll(".cell");
+const status = document.getElementById("gameStatus");
+
+cells.forEach(cell => cell.addEventListener("click",()=>{
+  const idx = cell.getAttribute("data-index");
+  if(board[idx]==="" && !status.textContent.includes("wins")){
+    board[idx]=currentPlayer;
+    cell.textContent=currentPlayer;
+    checkWin();
+    currentPlayer = currentPlayer==="X"?"O":"X";
+  }
+}));
+
+function checkWin(){
+  const wins=[
+    [0,1,2],[3,4,5],[6,7,8],
+    [0,3,6],[1,4,7],[2,5,8],
+    [0,4,8],[2,4,6]
+  ];
+  for(const [a,b,c] of wins){
+    if(board[a]&&board[a]===board[b]&&board[a]===board[c]){
+      status.textContent=`${board[a]} wins! 🎉`;
+      return;
+    }
+  }
+  if(!board.includes("")) status.textContent="It's a draw! 🤍";
+}
+
+// ------------------- Surprise -------------------
+let clicks=0;
+const surpriseBtn=document.getElementById("surpriseBtn");
+const surpriseMessage=document.getElementById("surpriseMessage");
+surpriseMessage.style.opacity=0;
+surpriseBtn.addEventListener("click",()=>{
+  clicks++;
+  if(clicks>=50) surpriseMessage.style.opacity=1;
+});
+
+// ------------------- Countdown -------------------
+const daysEl=document.getElementById("days");
+const hoursEl=document.getElementById("hours");
+const minutesEl=document.getElementById("minutes");
+const secondsEl=document.getElementById("seconds");
+const birthdayDate=new Date("2026-02-22T00:00:00");
+
+setInterval(()=>{
+  const now=new Date();
+  const diff=birthdayDate-now;
+  daysEl.textContent=Math.floor(diff/1000/60/60/24).toString().padStart(2,"0");
+  hoursEl.textContent=Math.floor((diff/1000/60/60)%24).toString().padStart(2,"0");
+  minutesEl.textContent=Math.floor((diff/1000/60)%60).toString().padStart(2,"0");
+  secondsEl.textContent=Math.floor((diff/1000)%60).toString().padStart(2,"0");
+},1000);
+
+// ------------------- Confetti -------------------
+const canvas=document.getElementById("confettiCanvas");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+const ctx=canvas.getContext("2d");
+let confettis=[];
+for(let i=0;i<200;i++){
+  confettis.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height,
+    r:Math.random()*6+4, d:Math.random()*200, color:`hsl(${Math.random()*360},100%,70%)`, tilt:Math.random()*10-10});
+}
+function drawConfetti(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  confettis.forEach(f=>{
+    ctx.beginPath();
+    ctx.fillStyle=f.color;
+    ctx.moveTo(f.x+f.tilt,f.y);
+    ctx.lineTo(f.x+f.tilt+f.r,f.y+f.r);
+    ctx.lineTo(f.x+f.tilt-f.r,f.y+f.r);
+    ctx.fill();
+  });
+  updateConfetti();
+  requestAnimationFrame(drawConfetti);
+}
+function updateConfetti(){
+  confettis.forEach(f=>{
+    f.y+=Math.sin(f.d)*2+1;
+    f.tilt+=0.1;
+    if(f.y>canvas.height){ f.y=0; f.x=Math.random()*canvas.width; }
+  });
+}
+drawConfetti();
+
+// ------------------- Floating Hearts -------------------
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.style.left=Math.random()*window.innerWidth+"px";
+  heart.style.fontSize=Math.random()*20+10+"px";
+  heart.innerHTML="❤️";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
